@@ -222,16 +222,18 @@ h2 {
   background: #faf5f4;
 }
 
-/* Imagem única horizontal: 16:9 */
+/* LANDING PAGE, SITES E QUIZ */
 
 .galeria-landingpage img,
 .galeria-sites img,
 .galeria-quiz img {
   width: 100%;
-  height: auto;
+  height: 170px;
   aspect-ratio: 16 / 9;
-  object-fit: contain;
-  background: #fff8f7;
+  object-fit: cover;
+  border: none;
+  border-radius: 10px;
+  background: transparent;
 }
 
 /* LINKTREE - FORMATO RETRATO */
