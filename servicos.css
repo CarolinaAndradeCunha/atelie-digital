@@ -200,12 +200,9 @@ h2 {
   color: #665d5d;
 }
 
-
-
 /* =========================================
    GALERIAS DE FOTOS
 ========================================= */
-
 [class^="galeria-"] {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -225,20 +222,16 @@ h2 {
   background: #faf5f4;
 }
 
-/* GALERIAS COM UMA FOTO */
+/* Imagem única horizontal: 16:9 */
 
-[class^="galeria-"]:has(img:only-child) {
-  display: block;
-  width: 100%;
-}
-
-[class^="galeria-"] img:only-child {
-  display: block;
+.galeria-landingpage img,
+.galeria-sites img,
+.galeria-quiz img {
   width: 100%;
   height: auto;
-  max-height: 190px;
+  aspect-ratio: 16 / 9;
   object-fit: contain;
-  background: transparent;
+  background: #fff8f7;
 }
 
 /* LINKTREE - FORMATO RETRATO */
