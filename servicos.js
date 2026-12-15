@@ -1,117 +1,123 @@
-// === BOTÃO VOLTAR AO TOPO ===
+
 document.addEventListener('DOMContentLoaded', () => {
+
+  // =====================================
+  // BOTÃO VOLTAR AO TOPO
+  // =====================================
+
   const btnTopo = document.getElementById('btn-topo');
 
   if (btnTopo) {
+    btnTopo.style.display = 'none';
+
     window.addEventListener('scroll', () => {
-      btnTopo.style.display = window.scrollY > 300 ? 'block' : 'none';
+      btnTopo.style.display =
+        window.scrollY > 300 ? 'block' : 'none';
     });
 
     btnTopo.addEventListener('click', () => {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      window.scrollTo({
+        top: 0,
+        behavior: 'smooth'
+      });
     });
   }
-  
-  // === MENU MOBILE (hambúrguer) ===
+
+  // =====================================
+  // MENU MOBILE
+  // =====================================
+
   const btnMenu = document.querySelector('.btn-menu');
   const menuUl = document.querySelector('.menu ul');
 
   if (btnMenu && menuUl) {
-    const links = menuUl.querySelectorAll('a');
+
+    btnMenu.setAttribute('aria-expanded', 'false');
 
     btnMenu.addEventListener('click', () => {
-      const isActive = menuUl.classList.toggle('ativo');
-      btnMenu.setAttribute('aria-expanded', isActive);
+      const ativo = menuUl.classList.toggle('ativo');
+
+      btnMenu.setAttribute('aria-expanded', ativo);
     });
 
-    links.forEach(link => {
+    menuUl.querySelectorAll('a').forEach(link => {
       link.addEventListener('click', () => {
         menuUl.classList.remove('ativo');
-        btnMenu.setAttribute('aria-expanded', false);
+        btnMenu.setAttribute('aria-expanded', 'false');
       });
     });
   }
-});
 
-const modal = document.getElementById("modal");
-const modalImg = document.getElementById("imagem-ampliada");
-const imagens = document.querySelectorAll(".imagem-espaco"); // classe que você usou nas imagens
-const fechar = document.querySelector(".fechar");
+  // =====================================
+  // GALERIA E AMPLIAÇÃO DAS FOTOS
+  // =====================================
 
-imagens.forEach(img => {
-  img.addEventListener("click", () => {
-    modal.style.display = "block";
-    modalImg.src = img.src;
-    modalImg.alt = img.alt;
+  const modal = document.getElementById('modal-foto');
+  const fotoAmpliada = document.getElementById('foto-ampliada');
+
+  if (!modal || !fotoAmpliada) {
+    console.error('Modal de fotos não encontrado no HTML.');
+    return;
+  }
+
+  let zoomAtual = 1;
+
+  // Abre a foto
+  window.ampliarFoto = function(imagem) {
+    fotoAmpliada.src = imagem.src;
+    fotoAmpliada.alt = imagem.alt;
+
+    zoomAtual = 1;
+    atualizarZoom();
+
+    modal.classList.add('ativo');
+    document.body.style.overflow = 'hidden';
+  };
+
+  // Atualiza o zoom
+  function atualizarZoom() {
+    fotoAmpliada.style.transform = `scale(${zoomAtual})`;
+
+    const nivel = document.getElementById('nivel-zoom');
+
+    if (nivel) {
+      nivel.textContent = `${Math.round(zoomAtual * 100)}%`;
+    }
+  }
+
+  // Aumenta ou diminui
+  window.alterarZoom = function(valor) {
+    zoomAtual = Math.max(0.5, Math.min(3, zoomAtual + valor));
+    atualizarZoom();
+  };
+
+  // Restaura o tamanho
+  window.resetarZoom = function() {
+    zoomAtual = 1;
+    atualizarZoom();
+  };
+
+  // Fecha o modal
+  window.fecharFoto = function() {
+    modal.classList.remove('ativo');
+    document.body.style.overflow = '';
+
+    zoomAtual = 1;
+    atualizarZoom();
+  };
+
+  // Clicar no fundo fecha
+  modal.addEventListener('click', (event) => {
+    if (event.target === modal) {
+      window.fecharFoto();
+    }
   });
+
+  // Tecla ESC fecha
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && modal.classList.contains('ativo')) {
+      window.fecharFoto();
+    }
+  });
+
 });
-
-modalImg.addEventListener("click", (e) => {
-  e.stopPropagation();
-});
-
-fechar.onclick = () => {
-  modal.style.display = "none";
-};
-
-window.onclick = (event) => {
-  if (event.target === modal) {
-    modal.style.display = "none";
-  }
-};
-
-
-let zoomAtual = 1;
-
-function ampliarFoto(imagem) {
-  const modal = document.getElementById("modal-foto");
-  const foto = document.getElementById("foto-ampliada");
-
-  foto.src = imagem.src;
-  zoomAtual = 1;
-
-  atualizarZoom();
-
-  modal.classList.add("ativo");
-  document.body.style.overflow = "hidden";
-}
-
-function alterarZoom(valor) {
-  zoomAtual += valor;
-
-  zoomAtual = Math.max(0.5, Math.min(3, zoomAtual));
-
-  atualizarZoom();
-}
-
-function resetarZoom() {
-  zoomAtual = 1;
-  atualizarZoom();
-}
-
-function atualizarZoom() {
-  document.getElementById("foto-ampliada").style.transform =
-    `scale(${zoomAtual})`;
-
-  document.getElementById("nivel-zoom").textContent =
-    Math.round(zoomAtual * 100) + "%";
-}
-
-function fecharFoto() {
-  document.getElementById("modal-foto").classList.remove("ativo");
-  document.body.style.overflow = "";
-  resetarZoom();
-}
-
-document.getElementById("modal-foto").addEventListener("click", function(event) {
-  if (event.target === this) {
-    fecharFoto();
-  }
-});
-
-document.addEventListener("keydown", function(event) {
-  if (event.key === "Escape") {
-    fecharFoto();
-  }
-});
-
