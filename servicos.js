@@ -59,3 +59,59 @@ window.onclick = (event) => {
     modal.style.display = "none";
   }
 };
+
+
+let zoomAtual = 1;
+
+function ampliarFoto(imagem) {
+  const modal = document.getElementById("modal-foto");
+  const foto = document.getElementById("foto-ampliada");
+
+  foto.src = imagem.src;
+  zoomAtual = 1;
+
+  atualizarZoom();
+
+  modal.classList.add("ativo");
+  document.body.style.overflow = "hidden";
+}
+
+function alterarZoom(valor) {
+  zoomAtual += valor;
+
+  zoomAtual = Math.max(0.5, Math.min(3, zoomAtual));
+
+  atualizarZoom();
+}
+
+function resetarZoom() {
+  zoomAtual = 1;
+  atualizarZoom();
+}
+
+function atualizarZoom() {
+  document.getElementById("foto-ampliada").style.transform =
+    `scale(${zoomAtual})`;
+
+  document.getElementById("nivel-zoom").textContent =
+    Math.round(zoomAtual * 100) + "%";
+}
+
+function fecharFoto() {
+  document.getElementById("modal-foto").classList.remove("ativo");
+  document.body.style.overflow = "";
+  resetarZoom();
+}
+
+document.getElementById("modal-foto").addEventListener("click", function(event) {
+  if (event.target === this) {
+    fecharFoto();
+  }
+});
+
+document.addEventListener("keydown", function(event) {
+  if (event.key === "Escape") {
+    fecharFoto();
+  }
+});
+
