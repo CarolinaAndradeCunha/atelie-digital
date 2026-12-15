@@ -225,17 +225,26 @@ h2 {
 
 /* LANDING PAGE, SITES E QUIZ — PAISAGEM */
 
+.galeria-landingpage,
+.galeria-sites,
+.galeria-quiz {
+    display: grid;
+    grid-template-columns: 1fr;
+    width: 100%;
+    max-width: none;
+    margin: 10px 0;
+    gap: 8px;
+}
+
 .galeria-landingpage img,
 .galeria-sites img,
 .galeria-quiz img {
-  display: block;
-  width: 100%;
-  height: auto;
-  aspect-ratio: 16 / 9;
-  object-fit: cover;
-  border: none;
-  border-radius: 10px;
-  background: transparent;
+    display: block;
+    width: 100%;
+    max-width: none;
+    height: auto;
+    object-fit: contain;
+    border-radius: 10px;
 }
 
 
