@@ -195,5 +195,20 @@ andradecunhacarolina@gmail.com
 
 <script src="servicos.js"></script>
 
+<div id="modal-foto" class="modal-foto">
+
+  <button class="fechar-modal" onclick="fecharFoto()">&times;</button>
+
+  <img id="foto-ampliada" src="" alt="Imagem ampliada">
+
+  <div class="controles-zoom">
+    <button onclick="alterarZoom(-0.25)" aria-label="Diminuir zoom">−</button>
+    <span id="nivel-zoom">100%</span>
+    <button onclick="alterarZoom(0.25)" aria-label="Aumentar zoom">+</button>
+    <button onclick="resetarZoom()" aria-label="Restaurar zoom">↺</button>
+  </div>
+
+</div>
+
 </body>
 </html>
