@@ -200,6 +200,7 @@ h2 {
   color: #665d5d;
 }
 
+
 /* =========================================
    GALERIA DE FOTOS
 ========================================= */
@@ -223,16 +224,21 @@ h2 {
   background: #faf5f4;
 }
 
-/* Uma foto ocupa toda a galeria */
+/* Uma única foto */
 
 [class^="galeria-"]:has(img:only-child) {
-  grid-template-columns: 1fr;
+  display: block;
+  width: 100%;
 }
 
 [class^="galeria-"] img:only-child {
-  height: 155px;
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 190px;
   object-fit: contain;
-  background: #fff8f7;
+  background: transparent;
+  border-radius: 10px;
 }
 
 /* =========================================
