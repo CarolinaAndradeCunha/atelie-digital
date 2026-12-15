@@ -10,7 +10,6 @@
   --rosa-borda: #f8d9d7;
   --bege-claro: #f8f3f2;
   --preto: #3e2f2f;
-  --cinza: #666;
   --verde-whatsapp: #25d366;
   --dourado-claro: #d4af37;
 }
@@ -97,22 +96,19 @@ body {
   font-size: 1.8rem;
   color: white;
   cursor: pointer;
-  margin-left: auto;
-  z-index: 1001;
 }
 
 .menu ul {
   display: flex;
   gap: 1rem;
   list-style: none;
-  transition: max-height .3s ease;
 }
 
 .menu a {
   color: white;
   text-decoration: none;
   font-weight: 500;
-  transition: color .3s;
+  transition: color .2s;
 }
 
 .menu a:hover,
@@ -154,7 +150,7 @@ h2 {
 }
 
 /* =========================================
-   ORGANIZAÇÃO DOS CARDS
+   CARDS ESTÁTICOS
 ========================================= */
 
 .secao-cards {
@@ -165,21 +161,24 @@ h2 {
 }
 
 .card-servico {
-  background: #fff;
-  border: 1px solid rgba(237, 98, 107, 0.08);
+  background: white;
+  border: 1px solid rgba(237, 98, 107, .08);
   border-radius: 18px;
-  box-shadow: 0 5px 20px rgba(80, 50, 50, 0.06);
+  box-shadow: 0 5px 20px rgba(80, 50, 50, .06);
   padding: 24px;
   display: flex;
   flex-direction: column;
   gap: 14px;
   min-width: 0;
-  transition: transform .3s ease, box-shadow .3s ease;
+
+  /* Sem animação ou movimento */
+  transform: none;
+  transition: none;
 }
 
 .card-servico:hover {
-  transform: translateY(-5px);
-  box-shadow: 0 12px 28px rgba(237, 98, 107, 0.13);
+  transform: none;
+  box-shadow: 0 5px 20px rgba(80, 50, 50, .06);
 }
 
 .card-servico h4 {
@@ -217,21 +216,15 @@ h2 {
   display: block;
   width: 100%;
   height: 105px;
-  aspect-ratio: 1 / 1;
   object-fit: cover;
   border-radius: 10px;
   border: 1px solid #f1e5e3;
   cursor: zoom-in;
   background: #faf5f4;
-  transition: transform .25s ease, box-shadow .25s ease;
 }
 
-[class^="galeria-"] img:hover {
-  transform: scale(1.04);
-  box-shadow: 0 5px 14px rgba(0,0,0,.12);
-}
+/* Uma foto ocupa toda a galeria */
 
-/* Quando a galeria tiver apenas uma foto */
 [class^="galeria-"]:has(img:only-child) {
   grid-template-columns: 1fr;
 }
@@ -308,12 +301,11 @@ h2 {
   font-size: .9rem;
   font-weight: 700;
   text-align: center;
-  transition: background .3s, transform .3s;
+  transition: background .2s;
 }
 
 .btn-whatsapp:hover {
   background: #1ebe57;
-  transform: translateY(-2px);
 }
 
 /* =========================================
@@ -328,7 +320,7 @@ h2 {
   background: rgba(25, 18, 18, .94);
   align-items: center;
   justify-content: center;
-  padding: 65px 20px 75px;
+  padding: 65px 20px 85px;
 }
 
 .modal-foto.ativo {
@@ -342,8 +334,8 @@ h2 {
   object-fit: contain;
   border-radius: 8px;
   transform: scale(1);
-  transition: transform .2s ease;
-  cursor: zoom-in;
+  transform-origin: center center;
+  transition: transform .15s ease;
   user-select: none;
 }
 
@@ -375,7 +367,6 @@ h2 {
   color: white;
   font-size: 23px;
   cursor: pointer;
-  transition: background .2s;
 }
 
 .controles-zoom button:hover {
@@ -505,6 +496,7 @@ h2 {
 }
 
 @media (max-width: 380px) {
+
   .card-servico {
     padding: 17px;
   }
